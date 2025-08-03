@@ -1,0 +1,426 @@
+
+#!/usr/bin/env python3
+
+def get_html_template():
+    """Returns a custom character profile HTML template with placeholders"""
+    return """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body style="background-color: #fae3b6;">
+
+<!--- Howdy! Keywords to each section if needed: 
+BIO / PROFILE / REPORTS / REVIEWS 
+this does use custom colors: 
+folder background: fae3b6 | tabs: fae3b6, ab524f , 3f638f,  e6e67a | paperclip: c2bebe | header cards: d4b983
+rules are in code thread but its the basics
+--->
+
+<!--- tabs 
+If you want to change the height of all the tab boxes, i set them to 350px. --->
+
+<div style="font-family:courier new;">
+    <ul class="nav nav-tabs card-header-tabs ml-1 ">
+        <li class="nav-item p-1"><a class="nav-link active" style="font-size: 1.2em; border:1px solid #c4b28f; color: #000; background-color: #fae3b6" data-toggle="tab" href="#bio"> BIO </a></li>
+        <li class="nav-item p-1"><a class="nav-link" style="font-size: 1.2em; border:1px solid #703836; color: #000; background-color: #ab524f" data-toggle="tab" href="#stats"> HISTORY </a></li>
+        <li class="nav-item p-1"><a class="nav-link" style="font-size: 1.2em; border:1px solid #38506e; color: #000; background-color: #3f638f" data-toggle="tab" href="#reports"> REPORTS </a></li>
+        <li class="nav-item p-1"><a class="nav-link" style="font-size: 1.2em; border:1px solid #b3b362; color: #000; background-color: #e6e67a" data-toggle="tab" href="#reviews"> MUTATION </a></li>
+    </ul>
+</div>
+
+<!--- tab contents --->
+<div class="tab-content" id="nav-tabContent">
+    
+    <!--- BIO 
+    summary about ur character (Got auto scroll) --->
+    <div class="tab-pane fade show active" id="bio" role="tabpanel">
+        <div class= "p-1"></div>
+        
+        <div class="card p-2 text-center border-top-0" style="background-color: #fae3b6; color: #000; font-family:courier new; border:1px solid #c4b28f; height:600px; overflow-y:auto ">
+            <div class="p-3">
+                
+                <!--- id number of file --->
+                <div class="card p-3 " style="background-color: #d4b983; color: #000; letter-spacing:2px; font-size:20px">PROPERTY OF XAVIERS SCHOOL FOR GIFTED YOUNGSTERS</div>
+                
+                <div class="p-3"></div>
+                
+                <!--- side art for the box, restricted to a dimension but you can edit that to your liking. --->
+                <img src= "{image_url}" class=" float-left m-2" style="width: 300px; height:350px"></img>
+                
+                <!--- paperclip 
+                change the color if you want!--->
+                <i class="fal fa-paperclip float-left fa-flip-horizontal" style="color: #c2bebe; font-size:50px; margin-left: -330px"></i>
+                
+                <!--- small bits of info like age/gender/etc are here -->
+                          <div class="row p-2 mb-4">
+                              
+                              <!--- Legal Name ---> 
+                                <div class="col-6 mb-1">
+                                    <span class="text-uppercase pull-left"><b>Legal Name</b></span>
+                                    <span class="pull-right">{legal_name}</span>
+                                    <hr class="w-100" style="margin-top:6px;"> 
+                                </div>
+ 
+                                <!--- Pref. Name ---> 
+                                <div class="col-6 mb-1">
+                                    <span class="text-uppercase pull-left"><b>Pref. Name</b></span>
+                                    <span class="pull-right">{preferred_name}</span>
+                                    <hr class="w-100" style="margin-top:6px;"> 
+                                </div>
+                                
+                                <!--- Sex ---> 
+                                <div class="col-6 mb-1">
+                                    <span class="text-uppercase pull-left"><b>Sex</b></span>
+                                    <span class="pull-right">{sex}</span>
+                                    <hr class="w-100" style="margin-top:6px;">
+                                </div>
+                                
+                                <!--- Pref. Pronouns ---> 
+                                <div class="col-6 mb-1">
+                                    <span class="text-uppercase pull-left"><b>Pref. Pronouns</b></span>
+                                    <span class="pull-right">{pronouns}</span>
+                                    <hr class="w-100" style="margin-top:6px;"> 
+                                </div>
+                                
+                                <!--- Height ---> 
+                                <div class="col-6 mb-1">
+                                    <span class="text-uppercase pull-left"><b>Height</b></span>
+                                    <span class="pull-right">{height}</span>
+                                    <hr class="w-100" style="margin-top:6px;"> 
+                                </div>
+                                
+                                <!--- Weight ---> 
+                                <div class="col-6 mb-1">
+                                    <span class="text-uppercase pull-left"><b>weight</b></span>
+                                    <span class="pull-right">{weight}</span>
+                                    <hr class="w-100" style="margin-top:6px;"> 
+                                </div>
+                                
+                                <!--- Age ---> 
+                                <div class="col-6 mb-1">
+                                    <span class="text-uppercase pull-left"><b>Age</b></span>
+                                    <span class="pull-right">{age}</span>
+                                    <hr class="w-100" style="margin-top:6px;"> 
+                                </div>
+                                
+                                <!--- Date of birth ---> 
+                                <div class="col-6 mb-1">
+                                    <span class="text-uppercase pull-left"><b>date of birth</b></span>
+                                    <span class="pull-right">{date_of_birth}</span>
+                                    <hr class="w-100" style="margin-top:6px;"> 
+                                </div>
+                                
+                                <!--- Planet of origin ---> 
+                                <div class="col-6 mb-1">
+                                    <span class="text-uppercase pull-left"><b>Planet of origin</b></span>
+                                    <span class="pull-right">{planet_of_origin}</span>
+                                    <hr class="w-100" style="margin-top:6px;"> 
+                                </div>
+                                
+                                <!--- occupation ---> 
+                                <div class="col-6 mb-1">
+                                    <span class="text-uppercase pull-left"><b>Occupation</b></span>
+                                    <span class="pull-right">{occupation}</span>
+                                    <hr class="w-100" style="margin-top:6px;"> 
+                                </div>
+                                
+                                <!--- ethnicity / species  ---> 
+                                <div class="col-6 mb-1">
+                                    <span class="text-uppercase pull-left"><b>Ethnicity</b></span>
+                                    <span class="pull-right">{ethnicity}</span>
+                                    <hr class="w-100" style="margin-top:6px;"> 
+                                </div>
+                                
+                                <!--- Rank ---> 
+                                <div class="col-6 mb-1">
+                                    <span class="text-uppercase pull-left"><b>Rank</b></span>
+                                    <span class="pull-right">{rank}</span>
+                                    <hr class="w-100" style="margin-top:6px;"> 
+                                </div>
+                         </div>   
+                    
+                    <!--- overview  of character lore --->
+                    <p>{bio_overview}</p>
+                    <p>{bio_additional}</p>
+            </div>    
+        </div>
+    </div>
+    
+    <!--- STATS 
+    basic stats / personality traits / wespons /etc--->
+   <div class="tab-pane fade" id="stats" role="tabpanel">
+      <div class= "p-1"></div>
+      
+      <div class="card p-2" style="background-color: #fae3b6; color: #000; font-family:courier new; border:1px solid #c4b28f; height: 600px; overflow-y:auto; overflow-x: hidden ">
+        <div class= "p-2"></div>
+       
+        <!--- stats --->
+        <div class="row p-2 mb-4">
+            <!--- Strength ---> 
+            <div class="col-6 mb-1">
+                <span class="text-uppercase pull-left"><b>Strength</b></span>
+                <span class="pull-right">{strength_rating}</span>
+                <hr class="w-100" style="margin-top:6px;"> 
+            </div>
+            
+            <!--- Dexterity ---> 
+            <div class="col-6 mb-1">
+                <span class="text-uppercase pull-left"><b>Dexterity</b></span>
+                <span class="pull-right">{dexterity_rating}</span>
+                <hr class="w-100" style="margin-top:6px;"> 
+            </div>
+            
+            <!--- Constitution ---> 
+            <div class="col-6 mb-1">
+                <span class="text-uppercase pull-left"><b>Constitution</b></span>
+                <span class="pull-right">{constitution_rating}</span>
+                <hr class="w-100" style="margin-top:6px;"> 
+            </div>
+            
+            <!--- Wisdom ---> 
+            <div class="col-6 mb-1">
+                <span class="text-uppercase pull-left"><b>Wisdom</b></span>
+                <span class="pull-right">{wisdom_rating}</span>
+                <hr class="w-100" style="margin-top:6px;"> 
+            </div>
+            
+            <!--- Intelligence ---> 
+            <div class="col-6 mb-1">
+                <span class="text-uppercase pull-left"><b>Intelligence</b></span>
+                <span class="pull-right">{intelligence_rating}</span>
+                <hr class="w-100" style="margin-top:6px;"> 
+            </div>
+            
+            <!--- Charisma ---> 
+            <div class="col-6 mb-1">
+                <span class="text-uppercase pull-left"><b>Charisma</b></span>
+                <span class="pull-right">{charisma_rating}</span>
+                <hr class="w-100" style="margin-top:6px;"> 
+            </div>
+         </div>           
+        
+        <!--- stats end --->
+        
+        <!--- personality of character --->
+        <span class="p-1 text-center" style="background-color:rgba(212,185,131,0.5); font-size:25px; font-weight:500; width: 280px">History</span>
+        <div class="p-2"></div>
+        <p>{character_history}</p>
+        
+        <div class="p-3"></div>
+        
+         <!--- strengths of character --->
+        <span class="p-1 text-center" style="background-color:rgba(212,185,131,0.5); font-size:25px; font-weight:500; width: 280px">Medical History</span>
+        <div class="p-2"></div>
+        <p>{medical_history}</p>
+        
+         <div class="p-3"></div>
+        
+         <!--- weaknesses of character --->
+        <span class="p-1 text-center" style="background-color:rgba(212,185,131,0.5); font-size:25px; font-weight:500; width: 280px">Support Plan</span>
+        <div class="p-2"></div>
+        <p>{support_plan}</p>
+    </div>
+ </div>
+    
+    <!--- Reports 
+    story/background info --->
+    <div class="tab-pane fade" id="reports" role="tabpanel">
+        <div class= "p-1"></div>
+      
+        <div class="card p-2" style="background-color: #fae3b6; color: #000; font-family:courier new; border:1px solid #c4b28f; height:600px; overflow-y:auto">
+        
+            <span class="p-1 text-center" style="background-color:rgba(212,185,131,0.5); font-size:25px; font-weight:500; width: 280px; ">Report #01</span>
+                <div class="p-2"></div>
+                <p>{report_1}</p>
+                    
+                    <!--- Sticky note
+                    fun little note / can remove if not needed --->
+                    <div class="card p-3 float-right" style="background-color:#fffebd; height:200px; width: 200px; height:200px; color:black;
+                    box-shadow: 3px 6px 7px rgba(0, 0, 0, 0.2); transform: rotate(3deg); margin-left:900px ">
+                   {sticky_note_1}
+                    </div>
+                    <!--- end of sticky note --->
+               
+                <div class="p-3"></div>
+                
+                <!--- report 2 -->
+                <span class="p-1 text-center" style="background-color:rgba(212,185,131,0.5); font-size:25px; font-weight:500; width: 280px; ">Report #02</span>
+                <div class="p-2"></div>
+                <p>{report_2}</p>
+        
+                <div class="p-3"></div>
+                
+                <!--- report 3 -->
+                <span class="p-1 text-center" style="background-color:rgba(212,185,131,0.5); font-size:25px; font-weight:500; width: 280px; ">Report #03</span>
+                <div class="p-2"></div>
+                <p>{report_3}</p>
+        
+                <div class="p-3"></div>
+        
+            </div>
+        </div>
+    
+    <!--- REVIEWS  
+    has an auto scroll implemented to put as many relations
+    BUT keep the text small about each one--->
+    <div class="tab-pane fade" id="reviews" role="tabpanel">
+       <div class= "p-1"></div>
+      
+        <div class="card p-2" style="background-color: #fae3b6; color: #000; font-family:courier new; border:1px solid #c4b28f; height:600px; overflow-y:auto">
+        
+            <span class="p-1 text-center" style="background-color:rgba(212,185,131,0.5); font-size:25px; font-weight:500; width: 280px; ">Mutation</span>
+                <div class="p-2"></div>
+                <p>{mutation_info}</p>
+                    
+                    <!--- Sticky note
+                    fun little note / can remove if not needed --->
+                    <div class="card p-3 float-right" style="background-color:#fffebd; height:200px; width: 200px; height:200px; color:black;
+                    box-shadow: 3px 6px 7px rgba(0, 0, 0, 0.2); transform: rotate(3deg); margin-left:900px ">
+                   {sticky_note_2}
+                    </div>
+                    <!--- end of sticky note --->
+               
+                <div class="p-3"></div>
+                
+                <!--- report 2 -->
+                <span class="p-1 text-center" style="background-color:rgba(212,185,131,0.5); font-size:25px; font-weight:500; width: 280px; ">Physical mutation/Secondary</span>
+                <div class="p-2"></div>
+                <p>{physical_mutation}</p>
+        
+                <div class="p-3"></div>
+                
+                <!--- report 3 -->
+                <span class="p-1 text-center" style="background-color:rgba(212,185,131,0.5); font-size:25px; font-weight:500; width: 280px; ">Mutation history</span>
+                <div class="p-2"></div>
+                <p>{mutation_history}</p>
+        
+                <div class="p-3"></div>
+        </div>
+  </div>
+</div>
+
+<!--- Credit (please don't remove)---> 
+<a href="https://toyhou.se/Kamuiia" id=""><p class="text-right"><i class="fas fa-crow fa-sm"></i></p></a>
+
+</body>
+</html>"""
+
+def collect_user_inputs():
+    """Collects user inputs for the character profile template"""
+    print("Character Profile Automator")
+    print("How To Use: Enter the prompted info, copy the HTML output, and paste into Toyhouse. Make sure to disabled WYSIWYG in the Toyhouse editor. If there are any issues just dm me ^^")
+    print("=" * 40)
+    
+    inputs = {}
+    inputs['title'] = input("Enter the page title -- just put n/a for this: ")
+    
+    print("\n--- Basic Information ---")
+    inputs['image_url'] = input("Enter character image URL. Note: image must be 300x350pxl: ")
+    inputs['legal_name'] = input("Enter legal name: ")
+    inputs['preferred_name'] = input("Enter preferred name: ")
+    inputs['sex'] = input("Enter sex: ")
+    inputs['pronouns'] = input("Enter preferred pronouns: ")
+    inputs['height'] = input("Enter height: ")
+    inputs['weight'] = input("Enter weight: ")
+    inputs['age'] = input("Enter age: ")
+    inputs['date_of_birth'] = input("Enter date of birth: ")
+    inputs['planet_of_origin'] = input("Enter planet of origin: ")
+    inputs['occupation'] = input("Enter occupation: ")
+    inputs['ethnicity'] = input("Enter ethnicity: ")
+    inputs['rank'] = input("Enter rank: ")
+    
+    print("\n--- Bio Section ---")
+    inputs['bio_overview'] = input("Enter character overview: ")
+    inputs['bio_additional'] = input("Enter additional bio information: ")
+    
+    print("\n--- Stats (enter ratings like ★★★☆☆☆ - 0/6) ---")
+    inputs['strength_rating'] = input("Enter strength rating: ")
+    inputs['dexterity_rating'] = input("Enter dexterity rating: ")
+    inputs['constitution_rating'] = input("Enter constitution rating: ")
+    inputs['wisdom_rating'] = input("Enter wisdom rating: ")
+    inputs['intelligence_rating'] = input("Enter intelligence rating: ")
+    inputs['charisma_rating'] = input("Enter charisma rating: ")
+    
+    print("\n--- History Tab ---")
+    inputs['character_history'] = input("Enter character history: ")
+    inputs['medical_history'] = input("Enter medical history: ")
+    inputs['support_plan'] = input("Enter support plan: ")
+    
+    print("\n--- Reports Tab ---")
+    inputs['report_1'] = input("Enter report #1 content: ")
+    inputs['sticky_note_1'] = input("Enter sticky note #1 text: ")
+    inputs['report_2'] = input("Enter report #2 content: ")
+    inputs['report_3'] = input("Enter report #3 content: ")
+    
+    print("\n--- Mutation Tab ---")
+    inputs['mutation_info'] = input("Enter mutation information: ")
+    inputs['sticky_note_2'] = input("Enter sticky note #2 text: ")
+    inputs['physical_mutation'] = input("Enter physical mutation details: ")
+    inputs['mutation_history'] = input("Enter mutation history: ")
+    
+    return inputs
+
+def generate_html(template, inputs):
+    """Generates HTML by replacing placeholders with user inputs"""
+    try:
+        return template.format(**inputs)
+    except KeyError as e:
+        print(f"Error: Missing input for placeholder {e}")
+        return None
+
+def save_html_file(html_content, filename="generated_page.html"):
+    """Saves the generated HTML to a file"""
+    try:
+        with open(filename, 'w', encoding='utf-8') as file:
+            file.write(html_content)
+        print(f"\nHTML file saved as '{filename}'")
+        return True
+    except Exception as e:
+        print(f"Error saving file: {e}")
+        return False
+
+def main():
+    """Main function to run the HTML generator"""
+    # Get the HTML template
+    template = get_html_template()
+    
+    # Collect user inputs
+    user_inputs = collect_user_inputs()
+    
+    # Generate HTML
+    html_content = generate_html(template, user_inputs)
+    
+    if html_content:
+        # Print the full HTML output
+        print("\n" + "="*50)
+        print("GENERATED HTML OUTPUT:")
+        print("="*50)
+        print(html_content)
+        
+        # Ask if user wants to create another
+        while True:
+            create_another = input("\nWould you like to create another HTML file? (y/n): ").lower()
+            if create_another in ['y', 'yes']:
+                print("\n" + "-"*30)
+                user_inputs = collect_user_inputs()
+                html_content = generate_html(template, user_inputs)
+                if html_content:
+                    print("\n" + "="*50)
+                    print("GENERATED HTML OUTPUT:")
+                    print("="*50)
+                    print(html_content)
+            elif create_another in ['n', 'no']:
+                break
+            else:
+                print("Please enter 'y' or 'n'")
+    else:
+        print("Failed to generate HTML content.")
+
+if __name__ == "__main__":
+    main()
